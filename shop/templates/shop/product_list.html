@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2 class="mb-4">Our Products</h2>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.title }}</h5>
+                <p class="card-text text-muted">{{ product.description|truncatewords:15 }}</p>
+                <h6 class="text-primary">${{ product.price }}</h6>
+                <a href="#" class="btn btn-dark w-100">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
